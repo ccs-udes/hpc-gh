@@ -1,7 +1,7 @@
 .. list-table::
    :header-rows: 1
-   :width: 1280px
-   :widths: 11 9 5 5 17 21 5 11 10
+   :width: 1400px
+   :widths: 13 9 5 5 17 21 5 11 10
 
    * - Partition(s)
      - Nœud(s)
@@ -13,6 +13,8 @@
      - Limite de temps (jours)
      - Propriétaire(s)
    * - ``gh-blais``
+
+       ``gh-blais-preempt``
 
        ``gh-preempt``
 
@@ -35,6 +37,8 @@
      - \A. Blais
    * - ``gh-blais``
 
+       ``gh-blais-preempt``
+
        ``gh-preempt``
 
        ``gh-preempt-low``
@@ -53,6 +57,8 @@
      - 7
      - \A. Blais
    * - ``gh-blais``
+
+       ``gh-blais-preempt``
 
        ``gh-preempt``
 
@@ -73,6 +79,8 @@
      - \A. Blais
    * - ``gh-aria``
 
+       ``gh-aria-preempt``
+
        ``gh-preempt``
 
        ``gh-preempt-low``
@@ -91,6 +99,8 @@
      - 7
      - \S. Kourtis
    * - ``gh-bio``
+
+       ``gh-bio-preempt``
 
        ``gh-preempt``
 

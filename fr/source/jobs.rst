@@ -35,6 +35,26 @@ commande pour spécifier la partition de l’ordonnanceur pour votre groupe de
 recherche. Identifiez cette partition à l’aide de la :doc:`table des
 nœuds <nodes>`.
 
+Tâches de basse priorité
+''''''''''''''''''''''''
+
+En plus de leur partition régulière (e.g. ``gh-alice``), chaque groupe de
+recherche dispose d’une partition pour les tâches de basse priorité, e.g.
+``gh-alice-preempt``. Les tâches soumises à cette partition sont automatiquement
+annulées lorsque les ressources qu’elles utilisent sont requises pour des tâches
+soumises à la partition régulière.
+
+Les tâches annulées reçoivent un signal ``SIGTERM`` et disposent d’une minute de
+grâce pour sauvegarder leurs résultats partiels. Une tâche ainsi annulée peut
+demander à être remise dans la file d’attente avec l’option ``--requeue``.
+
+Votre partition de basse priorité est utile pour déprioriser certaines tâches,
+par exemple l’utilisation interactive d’un nœud de calcul pour l’exploration de
+données.
+
+Les partitions pour les tâches de basse priorité ont néanmoins priorité sur les
+partitions ``gh-preempt`` et ``gh-preempt-low`` décrites à la section suivante.
+
 Accès partagé
 -------------
 
@@ -58,7 +78,9 @@ afin de reprendre un calcul interrompu.
 Pour utiliser à la fois les nœuds partagés et un ou plusieurs nœuds contribués,
 utilisez e.g. ``--partition=gh-alice,gh-preempt``. Pour exclure un nœud
 particulier, tel que le vôtre pour le réserver à d’autres tâches, ajoutez e.g.
-``--exclude=gh1399``.
+``--exclude=gh1399``. Pour utiliser à la fois les nœuds partagés et un ou
+plusieurs nœuds contribués à basse priorité, utilisez e.g.
+``--partition=gh-alice-preempt,gh-preempt``.
 
 Personnel du Service de bio-informatique
 ''''''''''''''''''''''''''''''''''''''''

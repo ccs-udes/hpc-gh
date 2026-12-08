@@ -32,6 +32,24 @@ Use ``--partition=gh-alice`` in your job script or on the command line to
 specify your research group’s scheduler partition, which you can identify from
 the :doc:`node table <nodes>`.
 
+Low-priority jobs
+'''''''''''''''''
+
+In addition to their regular partition (e.g. ``gh-alice``), each research group
+has a partition for low-priority jobs, e.g. ``gh-alice-preempt``. Jobs submitted
+to this partition are automatically cancelled when the resources they use are
+required for jobs submitted to the regular partition.
+
+Cancelled jobs receive a ``SIGTERM`` signal and have one minute to save their
+partial results. A job thus cancelled may request to be requeued with the
+``--requeue`` option.
+
+Your low-priority partition are useful to deprioritise certain jobs, for
+instance the interactive use of a compute node for data exploration.
+
+The partitions for low-priority jobs nonetheless have priority over the
+``gh-preempt` and ``gh-preempt-low`` partitions described in the next section.
+
 Shared access
 -------------
 
@@ -54,7 +72,9 @@ calculation.
 
 To use both the shared nodes and one or more contributed nodes, use e.g.
 ``--partition=gh-alice,gh-preempt``. To exclude a specific node, such as
-your own to reserve it for other jobs, add e.g. ``--exclude=gh1399``.
+your own to reserve it for other jobs, add e.g. ``--exclude=gh1399``. To use
+both the shared nodes and one or more contributed nodes at low priority, use
+e.g. ``--partition=gh-alice-preempt,gh-preempt``.
 
 Bioinformatics service staff
 '''''''''''''''''''''''''''''
