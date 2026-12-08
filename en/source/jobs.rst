@@ -48,7 +48,7 @@ Your low-priority partition are useful to deprioritise certain jobs, for
 instance the interactive use of a compute node for data exploration.
 
 The partitions for low-priority jobs nonetheless have priority over the
-``gh-preempt` and ``gh-preempt-low`` partitions described in the next section.
+``gh-preempt`` and ``gh-preempt-low`` partitions described in the next section.
 
 Shared access
 -------------
