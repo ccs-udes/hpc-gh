@@ -44,8 +44,8 @@ Cancelled jobs receive a ``SIGTERM`` signal and have one minute to save their
 partial results. A job thus cancelled may request to be requeued with the
 ``--requeue`` option.
 
-Your low-priority partition are useful to deprioritise certain jobs, for
-instance the interactive use of a compute node for data exploration.
+Your low-priority partition is useful to deprioritise certain jobs, for instance
+the interactive use of a compute node for data exploration.
 
 The partitions for low-priority jobs nonetheless have priority over the
 ``gh-preempt`` and ``gh-preempt-low`` partitions described in the next section.
